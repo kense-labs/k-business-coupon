@@ -1,4 +1,4 @@
-namespace core;
+namespace business_coupon_core;
 
 import std;
 

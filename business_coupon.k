@@ -1,7 +1,7 @@
 namespace business_coupon;
 
 import std;
-import .internal.core;
+import .internal.business_coupon_core;
 
 struct CouponAlloc {
     ok:                 bool = false,
@@ -21,7 +21,7 @@ fn distribute_discount(line0: i64, line1: i64, discount: i64) -> CouponAlloc {
         return CouponAlloc { ok: false, rc: 1, .. };
     }
     let total = line0 + line1;
-    let eff_disc = core::cap_discount(discount, total);
+    let eff_disc = business_coupon_core::cap_discount(discount, total);
     let d0 = (line0 * eff_disc) / total;
     let d1 = eff_disc - d0;
     return CouponAlloc { ok: true, rc: 0, alloc0: d0, alloc1: d1, effective_discount: eff_disc };
