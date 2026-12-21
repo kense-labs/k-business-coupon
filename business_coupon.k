@@ -11,12 +11,12 @@ struct CouponAlloc {
     effective_discount: i64  = 0,
 }
 
-fn coupon_diagnostic(rc: i64) -> const u8[:] {
+inline fn coupon_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid_order_lines_or_discount";
 }
 
-fn distribute_discount(line0: i64, line1: i64, discount: i64) -> CouponAlloc {
+inline fn distribute_discount(line0: i64, line1: i64, discount: i64) -> CouponAlloc {
     if line0 <= 0 || line1 <= 0 || discount < 0 {
         return CouponAlloc { ok: false, rc: 1, .. };
     }
